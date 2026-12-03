@@ -3,11 +3,11 @@
 # Upstream pin: amdxdna 0.15 lives only on the AMD '1.8' release branch (no tag).
 # The build system clones this branch at this exact commit for reproducibility.
 %global amd_branch 2.0
-%global amd_commit c7cf8aea360a1ee4a1f1eb55f98b09d7df3c21a2
+%global amd_commit bfee1fd71d27eb843f5f26f17997c08338c2c34b
 
 Name:           xdna-driver
 Version:        2.27.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        AMD XDNA userspace driver, XRT libraries, NPU firmware, and DKMS kernel module
 
 License:        Apache-2.0
@@ -346,6 +346,9 @@ dkms remove -m xrt-amdxdna -v %{version} --all --rpm_safe_upgrade 2>&1 || :
 %config(noreplace) %{_sysconfdir}/depmod.d/99-amdxdna-oot.conf
 
 %changelog
+* Thu Dec 3 2026 Alessandro Lattao <alessandro@lattao.com> - 2.27.0-2
+- Rebuild against the amd-xdna branch at commit bfee1fd71d27
+
 * Wed Dec 2 2026 Alessandro Lattao <alessandro@lattao.com> - 2.27.0-1
 - Update to 2.27.0
 
